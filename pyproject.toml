@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voice-booking-bot"
+version = "0.1.0"
+description = "Telegram booking bot with Gemini voice and function calling"
+requires-python = ">=3.11"
+dependencies = [
+    "aiogram>=3.28,<4",
+    "aiosqlite>=0.20,<1",
+    "google-genai>=1.55,<2",
+    "Pillow>=11,<13",
+    "pydantic-settings>=2.7,<3",
+    "tzdata>=2025.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+    "pytest-asyncio>=0.25,<2",
+]
+
+[project.scripts]
+voice-booking-bot = "booking_bot.main:run"
+
+[tool.setuptools.packages.find]
+include = ["booking_bot*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

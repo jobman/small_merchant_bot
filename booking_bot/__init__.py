@@ -1,0 +1,2 @@
+"""Telegram booking bot package."""
+
